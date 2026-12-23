@@ -1,4 +1,4 @@
-const CACHE = "mrtinfo-admin-v21";
+const CACHE = "mrtinfo-admin-v22";
 
 const ASSETS = [
   "/",
@@ -15,6 +15,7 @@ const ASSETS = [
   "/index.css",
   "/dashboard.css",
   "/404.css",
+  "/shared/liquid-glass.css",
   "/shared/shared.css",
   "/pages/table.css",
 
@@ -22,6 +23,8 @@ const ASSETS = [
   "/dashboard.js",
   "/shared/shared.js",
   "/shared/svgs.js",
+  "/shared/glass.js",
+  "/shared/glass-page.js",
   "/pages/stations.js",
   "/pages/platforms.js",
   "/pages/facilities.js",

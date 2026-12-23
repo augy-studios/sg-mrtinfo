@@ -1,6 +1,9 @@
 import {
     SVG
 } from './svgs.js';
+import {
+    renderQuality
+} from './glass-page.js';
 
 // ── Theme
 const THEMES = [{
@@ -71,11 +74,18 @@ export function openThemePicker() {
             </div>
           `).join('')}
         </div>
+        <div class="filter-section-title" style="margin-top:16px">Graphics</div>
+        <div class="filter-chips" role="group" aria-label="Graphics quality">
+          <button type="button" class="filter-chip" data-glass-quality="high">High</button>
+          <button type="button" class="filter-chip" data-glass-quality="low">Low</button>
+        </div>
+        <p class="form-hint">High is liquid glass. Low is plain frosted glass, for a slower device.</p>
       </div>
     </div>
   `;
 
     document.body.appendChild(overlay);
+    renderQuality();
     requestAnimationFrame(() => overlay.classList.add('open'));
 
     overlay.querySelectorAll('.theme-swatch').forEach(s => {

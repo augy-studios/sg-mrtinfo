@@ -9,6 +9,15 @@ The definitive Singapore MRT Info admin panel for managing stations, platforms, 
 - Installable PWA (works on desktop and mobile)
 - Serverless API routes (deployed via Vercel)
 
+## Liquid glass
+
+The top bar, sidebar, dialogs and toasts are liquid glass, to
+`docs/liquid-glass-spec.md` at the repo root: they bend the page behind them
+in Chromium, and are frosted with lit edges elsewhere. Cards, tables and the
+sign-in form are content, so they stay plain. `shared/glass-page.js` and
+`shared/liquid-glass.css` are copied from the spec unchanged; `shared/glass.js`
+says what is glass here. Graphics Low in the theme window turns it off.
+
 ## Pages
 
 | Page | Description |

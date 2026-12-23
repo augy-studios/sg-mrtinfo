@@ -1016,3 +1016,74 @@ body {
     background: var(--border-strong);
     border-radius: 3px;
 }
+
+/* ── Liquid glass, per docs/liquid-glass-spec.md ──────────── */
+/* shared/glass.js says what is glass. These map the site's names to the kit's. */
+:root {
+    --ink: var(--text);
+    --brand-ink: var(--brand-dark);
+    --glass-page: var(--bg);
+}
+
+/* Content is plain. */
+.glass,
+.glass-strong,
+.table-wrap {
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.search-bar,
+.main .filter-select {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* The shapes sit behind the body, so the page colour stays on html. */
+.liquid-glass body,
+.liquid-glass .login-bg {
+    background-color: transparent;
+}
+
+/* The overlay only dims, and the dialog does its own fading, so its glass can
+   see the page. */
+.liquid-glass .modal-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 1;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.liquid-glass .modal-overlay.open {
+    background-color: rgba(0, 0, 0, 0.32);
+}
+
+.liquid-glass .modal-overlay .modal {
+    opacity: 0;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.liquid-glass .modal-overlay.open .modal {
+    opacity: 1;
+}
+
+/* A toast's left edge says what kind it is. */
+.liquid-glass .toast.success[data-lens] { border-left-color: var(--success) !important; }
+.liquid-glass .toast.error[data-lens] { border-left-color: var(--danger) !important; }
+.liquid-glass .toast.info[data-lens] { border-left-color: var(--brand-dark) !important; }
+
+/* Tinted white, as these were before, so the muted text stays readable. */
+.topbar,
+.sidebar {
+    --lens-tint: rgba(255, 255, 255, 0.66);
+    --lens-tint-large: rgba(255, 255, 255, 0.72);
+}
+
+.modal,
+.toast {
+    --lens-tint: rgba(255, 255, 255, 0.84);
+    --lens-tint-large: rgba(255, 255, 255, 0.86);
+}
