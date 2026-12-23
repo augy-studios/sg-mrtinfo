@@ -2,7 +2,8 @@ import {
     buildTopbar,
     buildSidebar,
     initTopbar,
-    apiFetch
+    apiFetch,
+    escHtml
 } from './shared/shared.js';
 import {
     SVG
@@ -73,7 +74,7 @@ statsGrid.innerHTML = TABLES.map(t => `
     try {
         user = await apiFetch('/api/auth/me');
         document.querySelector('#topbar-mount .topbar-brand').insertAdjacentHTML(
-            'afterend', `<span style="font-size:12px;color:var(--text-muted);margin-left:8px">${user.display_name || user.username}</span>`
+            'afterend', `<span style="font-size:12px;color:var(--text-muted);margin-left:8px">${escHtml(user.display_name || user.username)}</span>`
         );
     } catch {
         window.location.href = '/index.html';
@@ -90,7 +91,7 @@ statsGrid.innerHTML = TABLES.map(t => `
     }));
 
     welcomeMsg.innerHTML = `
-    <h2>Welcome back, ${user.display_name || user.username}</h2>
+    <h2>Welcome back, ${escHtml(user.display_name || user.username)}</h2>
     <p>Use the sidebar to navigate between tables. All write operations require your API key.</p>
     <div class="welcome-shortcuts">
       <div class="shortcut-row"><span class="shortcut-key">N</span> New row (on table pages)</div>

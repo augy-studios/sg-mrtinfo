@@ -3,6 +3,7 @@ import {
     buildSidebar,
     initTopbar,
     apiFetch,
+    escHtml,
     toast,
     confirm as confirmDialog,
     renderBool,
@@ -147,7 +148,7 @@ function openFiltersModal() {
           <div class="filter-chips filter-multi" id="fil-lines">
             ${availableLines.length === 0
                 ? '<span style="color:var(--text-muted);font-size:13px">Loading…</span>'
-                : availableLines.map(l => `<div class="filter-chip${f.lines.includes(l) ? ' active' : ''}" data-value="${l}">${l}</div>`).join('')}
+                : availableLines.map(l => `<div class="filter-chip${f.lines.includes(l) ? ' active' : ''}" data-value="${escHtml(l)}">${escHtml(l)}</div>`).join('')}
           </div>
         </div>
         <div class="filter-section">
@@ -258,8 +259,8 @@ function renderTable(rows) {
     tbody.innerHTML = rows.map(r => `
     <tr>
       <td>
-        <div style="font-size:14px">${r.name_en}</div>
-        ${r.name_cn ? `<div style="font-size:12px;color:var(--text-muted)">${r.name_cn}</div>` : ''}
+        <div style="font-size:14px">${escHtml(r.name_en)}</div>
+        ${r.name_cn ? `<div style="font-size:12px;color:var(--text-muted)">${escHtml(r.name_cn)}</div>` : ''}
       </td>
       <td>${renderArray(r.allCodes)}</td>
       <td>${renderArray(r.allLines)}</td>
@@ -268,8 +269,8 @@ function renderTable(rows) {
       <td class="td-mono">${r.lat ? r.lat.toFixed(5) : '—'}, ${r.long ? r.long.toFixed(5) : '—'}</td>
       <td>
         <div class="table-actions">
-          <button class="icon-btn" data-action="edit" data-id="${r.uid}" title="Edit">${SVG.edit}</button>
-          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${r.uid}" title="Delete">${SVG.trash}</button>` : ''}
+          <button class="icon-btn" data-action="edit" data-id="${escHtml(r.uid)}" title="Edit">${SVG.edit}</button>
+          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${escHtml(r.uid)}" title="Delete">${SVG.trash}</button>` : ''}
         </div>
       </td>
     </tr>
@@ -324,37 +325,37 @@ function openModal(row) {
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Name (English) *</label>
-              <input class="form-input" id="f-name_en" value="${row?.name_en || ''}" placeholder="Pasir Ris" required />
+              <input class="form-input" id="f-name_en" value="${escHtml(row?.name_en || '')}" placeholder="Pasir Ris" required />
             </div>
             <div class="form-group">
               <label class="form-label">Name (Chinese)</label>
-              <input class="form-input" id="f-name_cn" value="${row?.name_cn || ''}" placeholder="巴西立" />
+              <input class="form-input" id="f-name_cn" value="${escHtml(row?.name_cn || '')}" placeholder="巴西立" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Name (Malay)</label>
-              <input class="form-input" id="f-name_ms" value="${row?.name_ms || ''}" placeholder="Pasir Ris" />
+              <input class="form-input" id="f-name_ms" value="${escHtml(row?.name_ms || '')}" placeholder="Pasir Ris" />
             </div>
             <div class="form-group">
               <label class="form-label">Name (Tamil)</label>
-              <input class="form-input" id="f-name_ta" value="${row?.name_ta || ''}" placeholder="பாசிர் ரிஸ்" />
+              <input class="form-input" id="f-name_ta" value="${escHtml(row?.name_ta || '')}" placeholder="பாசிர் ரிஸ்" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Name (UwU)</label>
-              <input class="form-input" id="f-name_uwu" value="${row?.name_uwu || ''}" placeholder="Pwasir Wis" />
+              <input class="form-input" id="f-name_uwu" value="${escHtml(row?.name_uwu || '')}" placeholder="Pwasir Wis" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Latitude</label>
-              <input class="form-input" id="f-lat" type="number" step="any" value="${row?.lat ?? 0}" />
+              <input class="form-input" id="f-lat" type="number" step="any" value="${escHtml(row?.lat ?? 0)}" />
             </div>
             <div class="form-group">
               <label class="form-label">Longitude</label>
-              <input class="form-input" id="f-long" type="number" step="any" value="${row?.long ?? 0}" />
+              <input class="form-input" id="f-long" type="number" step="any" value="${escHtml(row?.long ?? 0)}" />
             </div>
           </div>
           <div class="form-group">

@@ -3,6 +3,7 @@ import {
     buildSidebar,
     initTopbar,
     apiFetch,
+    escHtml,
     toast,
     renderBool,
 } from '../shared/shared.js';
@@ -106,8 +107,8 @@ function renderTable(rows) {
         const expired = r.expiresAt && new Date(r.expiresAt) < new Date();
         return `
       <tr>
-        <td><strong>${r.name}</strong></td>
-        <td class="td-mono">…${r.lastEight}</td>
+        <td><strong>${escHtml(r.name)}</strong></td>
+        <td class="td-mono">…${escHtml(r.lastEight)}</td>
         <td>${renderBool(r.isAdmin)}</td>
         <td>${fmtDate(r.createdAt)}</td>
         <td>${r.expiresAt
@@ -117,8 +118,8 @@ function renderTable(rows) {
         <td>${fmtDate(r.lastUsed)}</td>
         <td>
           <div class="table-actions">
-            <button class="icon-btn" data-action="regenerate" data-id="${r.uid}" data-name="${r.name}" title="Regenerate">${SVG.key} Regenerate</button>
-            <button class="icon-btn danger" data-action="revoke" data-id="${r.uid}" data-name="${r.name}" title="Revoke">${SVG.trash} Revoke</button>
+            <button class="icon-btn" data-action="regenerate" data-id="${escHtml(r.uid)}" data-name="${escHtml(r.name)}" title="Regenerate">${SVG.key} Regenerate</button>
+            <button class="icon-btn danger" data-action="revoke" data-id="${escHtml(r.uid)}" data-name="${escHtml(r.name)}" title="Revoke">${SVG.trash} Revoke</button>
           </div>
         </td>
       </tr>
@@ -281,8 +282,8 @@ function showKeyReveal(key, name) {
             ${SVG.warning}
             <span>Copy this key now. It will <strong>never be shown again</strong>.</span>
           </div>
-          <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px">Key: <strong>${name}</strong></p>
-          <div class="apikey-reveal" id="key-text">${key}</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px">Key: <strong>${escHtml(name)}</strong></p>
+          <div class="apikey-reveal" id="key-text">${escHtml(key)}</div>
           <button class="icon-btn" id="copy-btn" style="width:100%;justify-content:center;margin-top:4px">
             ${SVG.copy} Copy to Clipboard
           </button>
@@ -324,7 +325,7 @@ function regenerateKey(uid, name) {
           <span class="modal-title">${SVG.key} Regenerate API Key</span>
         </div>
         <div class="modal-body">
-          <p class="confirm-msg">Regenerate <strong>${name}</strong>?</p>
+          <p class="confirm-msg">Regenerate <strong>${escHtml(name)}</strong>?</p>
           <p class="confirm-sub">The current key will be revoked and a new one issued with the same settings.</p>
           <div class="form-group" style="margin-top:14px">
             <label class="form-label">Your Password *</label>
@@ -395,7 +396,7 @@ function revokeKey(uid, name) {
           <span class="modal-title">${SVG.warning} Revoke API Key</span>
         </div>
         <div class="modal-body">
-          <p class="confirm-msg">Revoke <strong>${name}</strong>?</p>
+          <p class="confirm-msg">Revoke <strong>${escHtml(name)}</strong>?</p>
           <p class="confirm-sub">Any scripts using it will stop working immediately.</p>
           <div class="form-group" style="margin-top:14px">
             <label class="form-label">Your Password *</label>

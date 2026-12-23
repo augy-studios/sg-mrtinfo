@@ -3,6 +3,7 @@ import {
     buildSidebar,
     initTopbar,
     apiFetch,
+    escHtml,
     toast,
     confirm as confirmDialog,
     renderBool,
@@ -203,16 +204,16 @@ function renderTable(rows) {
     }
     tbody.innerHTML = rows.map(r => `
     <tr>
-      <td>${truncate(r.from_name || r.from, 22)}</td>
-      <td>${truncate(r.to_name   || r.to,   22)}</td>
-      <td>${r.duration != null ? r.duration : '—'}</td>
+      <td>${escHtml(truncate(r.from_name || r.from, 22))}</td>
+      <td>${escHtml(truncate(r.to_name   || r.to,   22))}</td>
+      <td>${escHtml(r.duration != null ? r.duration : '—')}</td>
       <td>${renderBool(r.indoors)}</td>
       <td>${renderBool(r.coveredwalkway)}</td>
-      <td class="td-mono">${r.trafficLight}TL / ${r.overheadBridge}OB</td>
+      <td class="td-mono">${escHtml(r.trafficLight)}TL / ${escHtml(r.overheadBridge)}OB</td>
       <td>
         <div class="table-actions">
-          <button class="icon-btn" data-action="edit" data-id="${r.uid}" title="Edit">${SVG.edit}</button>
-          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${r.uid}" title="Delete">${SVG.trash}</button>` : ''}
+          <button class="icon-btn" data-action="edit" data-id="${escHtml(r.uid)}" title="Edit">${SVG.edit}</button>
+          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${escHtml(r.uid)}" title="Delete">${SVG.trash}</button>` : ''}
         </div>
       </td>
     </tr>
@@ -251,7 +252,7 @@ function openModal(row) {
     const isEdit = !!row;
     const mount = document.getElementById('modal-mount');
     const stSel = (sel) => stationOptions.map(s =>
-        `<option value="${s.uid}" ${row?.[sel] === s.uid ? 'selected' : ''}>${s.name}</option>`
+        `<option value="${escHtml(s.uid)}" ${row?.[sel] === s.uid ? 'selected' : ''}>${escHtml(s.name)}</option>`
     ).join('');
 
     mount.innerHTML = `
@@ -275,26 +276,26 @@ function openModal(row) {
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Duration (minutes)</label>
-              <input class="form-input" id="f-duration" type="number" step="0.5" value="${row?.duration ?? 0}" />
+              <input class="form-input" id="f-duration" type="number" step="0.5" value="${escHtml(row?.duration ?? 0)}" />
             </div>
             <div class="form-group">
               <label class="form-label">Traffic Lights *</label>
-              <input class="form-input" id="f-trafficLight" type="number" min="0" value="${row?.trafficLight ?? 0}" />
+              <input class="form-input" id="f-trafficLight" type="number" min="0" value="${escHtml(row?.trafficLight ?? 0)}" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Overhead Bridges *</label>
-              <input class="form-input" id="f-overheadBridge" type="number" min="0" value="${row?.overheadBridge ?? 0}" />
+              <input class="form-input" id="f-overheadBridge" type="number" min="0" value="${escHtml(row?.overheadBridge ?? 0)}" />
             </div>
           </div>
           <div class="form-group">
             <label class="form-label">From Instructions *</label>
-            <textarea class="form-textarea" id="f-frominstructions">${row?.frominstructions || ''}</textarea>
+            <textarea class="form-textarea" id="f-frominstructions">${escHtml(row?.frominstructions || '')}</textarea>
           </div>
           <div class="form-group">
             <label class="form-label">To Instructions *</label>
-            <textarea class="form-textarea" id="f-toinstructions">${row?.toinstructions || ''}</textarea>
+            <textarea class="form-textarea" id="f-toinstructions">${escHtml(row?.toinstructions || '')}</textarea>
           </div>
           <div class="form-group">
             <label class="form-label">Via</label>

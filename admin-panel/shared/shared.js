@@ -106,6 +106,19 @@ export function openThemePicker() {
     });
 }
 
+// ── Escaping: for any value that goes into an HTML string
+const HTML_CHARS = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+};
+
+export function escHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => HTML_CHARS[c]);
+}
+
 // ── Toast
 let toastContainer = null;
 
@@ -122,7 +135,7 @@ export function toast(msg, type = 'info', duration = 3200) {
     const el = document.createElement('div');
     el.className = `toast ${type}`;
     const icon = type === 'success' ? SVG.check : type === 'error' ? SVG.warning : SVG.info;
-    el.innerHTML = `${icon}<span>${msg}</span>`;
+    el.innerHTML = `${icon}<span>${escHtml(msg)}</span>`;
     getToastContainer().appendChild(el);
     setTimeout(() => {
         el.style.opacity = '0';
@@ -266,8 +279,8 @@ export function confirm(msg, sub = '') {
           <span class="modal-title">${SVG.warning} Confirm</span>
         </div>
         <div class="modal-body">
-          <p class="confirm-msg">${msg}</p>
-          ${sub ? `<p class="confirm-sub">${sub}</p>` : ''}
+          <p class="confirm-msg">${escHtml(msg)}</p>
+          ${sub ? `<p class="confirm-sub">${escHtml(sub)}</p>` : ''}
         </div>
         <div class="modal-footer">
           <button class="icon-btn" id="no">Cancel</button>
@@ -308,7 +321,7 @@ export function buildTopbar(username = '') {
       </a>
       <div class="topbar-spacer"></div>
       <div class="topbar-actions">
-        ${username ? `<span class="btn-text" style="font-size:13px;color:var(--text-muted);white-space:nowrap">${username}</span>` : ''}
+        ${username ? `<span class="btn-text" style="font-size:13px;color:var(--text-muted);white-space:nowrap">${escHtml(username)}</span>` : ''}
         <a class="icon-btn" href="https://donate.stripe.com/28o2akeAr3hv0DK6oo" target="_blank" rel="noopener">
           ${SVG.coffee} <span class="btn-text">Buy Augy a Coffee</span>
         </a>
@@ -509,7 +522,7 @@ export function renderBool(val) {
 export function renderArray(arr) {
     if (!arr || arr.length === 0) return '<span style="color:var(--text-muted);font-size:12px">—</span>';
     return arr.slice(0, 4).map(v =>
-        `<span class="badge badge-blue" style="margin:1px">${v}</span>`
+        `<span class="badge badge-blue" style="margin:1px">${escHtml(v)}</span>`
     ).join('') + (arr.length > 4 ? `<span class="badge badge-gray">+${arr.length - 4}</span>` : '');
 }
 
@@ -525,7 +538,7 @@ export function createTagsInput(container, initial = []) {
     function render() {
         container.innerHTML = tags.map((t, i) => `
       <span class="tag-chip">
-        ${t}
+        ${escHtml(t)}
         <button type="button" data-i="${i}" aria-label="remove">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>

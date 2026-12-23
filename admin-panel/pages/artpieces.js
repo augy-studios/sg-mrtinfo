@@ -3,6 +3,7 @@ import {
     buildSidebar,
     initTopbar,
     apiFetch,
+    escHtml,
     toast,
     confirm as confirmDialog,
     renderArray,
@@ -184,15 +185,15 @@ function renderTable(rows) {
     }
     tbody.innerHTML = rows.map(r => `
     <tr>
-      <td><strong>${truncate(r.title, 30)}</strong><div style="font-size:12px;color:var(--text-muted)">${truncate(r.description, 40)}</div></td>
-      <td>${truncate(r.station_name || '—', 24)}</td>
-      <td><span class="badge badge-blue">${r.type}</span></td>
+      <td><strong>${escHtml(truncate(r.title, 30))}</strong><div style="font-size:12px;color:var(--text-muted)">${escHtml(truncate(r.description, 40))}</div></td>
+      <td>${escHtml(truncate(r.station_name || '—', 24))}</td>
+      <td><span class="badge badge-blue">${escHtml(r.type)}</span></td>
       <td>${renderArray(r.artists)}</td>
-      <td>${truncate(r.location, 28)}</td>
+      <td>${escHtml(truncate(r.location, 28))}</td>
       <td>
         <div class="table-actions">
-          <button class="icon-btn" data-action="edit" data-id="${r.uid}" title="Edit">${SVG.edit}</button>
-          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${r.uid}" title="Delete">${SVG.trash}</button>` : ''}
+          <button class="icon-btn" data-action="edit" data-id="${escHtml(r.uid)}" title="Edit">${SVG.edit}</button>
+          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${escHtml(r.uid)}" title="Delete">${SVG.trash}</button>` : ''}
         </div>
       </td>
     </tr>
@@ -231,7 +232,7 @@ function openModal(row) {
     const isEdit = !!row;
     const mount = document.getElementById('modal-mount');
     const stationSel = stationOptions.map(s =>
-        `<option value="${s.uid}" ${row?.station === s.uid ? 'selected' : ''}>${s.name}</option>`
+        `<option value="${escHtml(s.uid)}" ${row?.station === s.uid ? 'selected' : ''}>${escHtml(s.name)}</option>`
     ).join('');
 
     mount.innerHTML = `
@@ -252,7 +253,7 @@ function openModal(row) {
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Title *</label>
-              <input class="form-input" id="f-title" value="${row?.title || ''}" placeholder="Artwork title" required />
+              <input class="form-input" id="f-title" value="${escHtml(row?.title || '')}" placeholder="Artwork title" required />
             </div>
             <div class="form-group">
               <label class="form-label">Type *</label>
@@ -265,11 +266,11 @@ function openModal(row) {
           </div>
           <div class="form-group">
             <label class="form-label">Description *</label>
-            <textarea class="form-textarea" id="f-description" placeholder="Brief description…">${row?.description || ''}</textarea>
+            <textarea class="form-textarea" id="f-description" placeholder="Brief description…">${escHtml(row?.description || '')}</textarea>
           </div>
           <div class="form-group">
             <label class="form-label">Location *</label>
-            <input class="form-input" id="f-location" value="${row?.location || ''}" placeholder="Near Exit A" />
+            <input class="form-input" id="f-location" value="${escHtml(row?.location || '')}" placeholder="Near Exit A" />
           </div>
           <div class="form-group">
             <label class="form-label">Artists</label>

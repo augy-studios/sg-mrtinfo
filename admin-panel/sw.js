@@ -1,4 +1,4 @@
-const CACHE = "mrtinfo-admin-v23";
+const CACHE = "mrtinfo-admin-v24";
 
 const ASSETS = [
   "/",

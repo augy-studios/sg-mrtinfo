@@ -3,6 +3,7 @@ import {
     buildSidebar,
     initTopbar,
     apiFetch,
+    escHtml,
     toast,
     confirm as confirmDialog,
     renderBool,
@@ -154,7 +155,7 @@ function openFiltersModal() {
           <div class="filter-chips filter-multi" id="fil-lines">
             ${availableLines.length === 0
                 ? '<span style="color:var(--text-muted);font-size:13px">Loading…</span>'
-                : availableLines.map(l => `<div class="filter-chip${f.lines.includes(l) ? ' active' : ''}" data-value="${l}">${l}</div>`).join('')}
+                : availableLines.map(l => `<div class="filter-chip${f.lines.includes(l) ? ' active' : ''}" data-value="${escHtml(l)}">${escHtml(l)}</div>`).join('')}
           </div>
         </div>
         <div class="filter-section">
@@ -218,16 +219,16 @@ function renderTable(rows) {
     }
     tbody.innerHTML = rows.map(r => `
     <tr>
-      <td>${truncate(r.station_name || r.station, 28)}</td>
-      <td><span class="badge badge-blue">${r.code}</span></td>
-      <td><span class="badge badge-gray">${r.line}</span></td>
-      <td>${r.order}</td>
-      <td class="td-mono">${truncate(r.direction, 20)}</td>
+      <td>${escHtml(truncate(r.station_name || r.station, 28))}</td>
+      <td><span class="badge badge-blue">${escHtml(r.code)}</span></td>
+      <td><span class="badge badge-gray">${escHtml(r.line)}</span></td>
+      <td>${escHtml(r.order)}</td>
+      <td class="td-mono">${escHtml(truncate(r.direction, 20))}</td>
       <td>${renderBool(r.isOpen)}</td>
       <td>
         <div class="table-actions">
-          <button class="icon-btn" data-action="edit" data-id="${r.uid}" title="Edit">${SVG.edit}</button>
-          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${r.uid}" title="Delete">${SVG.trash}</button>` : ''}
+          <button class="icon-btn" data-action="edit" data-id="${escHtml(r.uid)}" title="Edit">${SVG.edit}</button>
+          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${escHtml(r.uid)}" title="Delete">${SVG.trash}</button>` : ''}
         </div>
       </td>
     </tr>
@@ -266,7 +267,7 @@ function openModal(row) {
     const isEdit = !!row;
     const mount = document.getElementById('modal-mount');
     const stationSel = stationOptions.map(s =>
-        `<option value="${s.uid}" ${row?.station === s.uid ? 'selected' : ''}>${s.name}</option>`
+        `<option value="${escHtml(s.uid)}" ${row?.station === s.uid ? 'selected' : ''}>${escHtml(s.name)}</option>`
     ).join('');
 
     mount.innerHTML = `
@@ -287,21 +288,21 @@ function openModal(row) {
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Code *</label>
-              <input class="form-input" id="f-code" value="${row?.code || ''}" placeholder="NS1" />
+              <input class="form-input" id="f-code" value="${escHtml(row?.code || '')}" placeholder="NS1" />
             </div>
             <div class="form-group">
               <label class="form-label">Line *</label>
-              <input class="form-input" id="f-line" value="${row?.line || ''}" placeholder="NS" />
+              <input class="form-input" id="f-line" value="${escHtml(row?.line || '')}" placeholder="NS" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Order *</label>
-              <input class="form-input" id="f-order" type="number" value="${row?.order ?? 1}" />
+              <input class="form-input" id="f-order" type="number" value="${escHtml(row?.order ?? 1)}" />
             </div>
             <div class="form-group">
               <label class="form-label">Direction *</label>
-              <input class="form-input" id="f-direction" value="${row?.direction || ''}" placeholder="NS-4" />
+              <input class="form-input" id="f-direction" value="${escHtml(row?.direction || '')}" placeholder="NS-4" />
             </div>
           </div>
           <div class="form-group">

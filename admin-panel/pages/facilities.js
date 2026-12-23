@@ -3,6 +3,7 @@ import {
     buildSidebar,
     initTopbar,
     apiFetch,
+    escHtml,
     toast,
     confirm as confirmDialog,
     renderArray,
@@ -183,14 +184,14 @@ function renderTable(rows) {
     }
     tbody.innerHTML = rows.map(r => `
     <tr>
-      <td class="td-mono">${truncate(r.platform_code || r.platform, 20)}</td>
-      <td><span class="badge badge-blue">${r.type}</span></td>
-      <td>${truncate(r.towards || '—', 30)}</td>
-      <td>${r.doors?.length ? r.doors.join(', ') : '—'}</td>
+      <td class="td-mono">${escHtml(truncate(r.platform_code || r.platform, 20))}</td>
+      <td><span class="badge badge-blue">${escHtml(r.type)}</span></td>
+      <td>${escHtml(truncate(r.towards || '—', 30))}</td>
+      <td>${escHtml(r.doors?.length ? r.doors.join(', ') : '—')}</td>
       <td>
         <div class="table-actions">
-          <button class="icon-btn" data-action="edit" data-id="${r.uid}" title="Edit">${SVG.edit}</button>
-          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${r.uid}" title="Delete">${SVG.trash}</button>` : ''}
+          <button class="icon-btn" data-action="edit" data-id="${escHtml(r.uid)}" title="Edit">${SVG.edit}</button>
+          ${isAdmin ? `<button class="icon-btn danger" data-action="delete" data-id="${escHtml(r.uid)}" title="Delete">${SVG.trash}</button>` : ''}
         </div>
       </td>
     </tr>
@@ -229,7 +230,7 @@ function openModal(row) {
     const isEdit = !!row;
     const mount = document.getElementById('modal-mount');
     const platSel = platformOptions.map(p =>
-        `<option value="${p.uid}" ${row?.platform === p.uid ? 'selected' : ''}>${p.label}</option>`
+        `<option value="${escHtml(p.uid)}" ${row?.platform === p.uid ? 'selected' : ''}>${escHtml(p.label)}</option>`
     ).join('');
 
     mount.innerHTML = `
@@ -258,7 +259,7 @@ function openModal(row) {
             </div>
             <div class="form-group">
               <label class="form-label">Towards</label>
-              <input class="form-input" id="f-towards" value="${row?.towards || ''}" placeholder="exit, NS-4…" />
+              <input class="form-input" id="f-towards" value="${escHtml(row?.towards || '')}" placeholder="exit, NS-4…" />
             </div>
           </div>
           <div class="form-group">
