@@ -1,4 +1,4 @@
-const CACHE = "mrtinfo-admin-v22";
+const CACHE = "mrtinfo-admin-v23";
 
 const ASSETS = [
   "/",
@@ -24,6 +24,7 @@ const ASSETS = [
   "/shared/shared.js",
   "/shared/svgs.js",
   "/shared/glass.js",
+  "/shared/glass-blobs.js",
   "/shared/glass-page.js",
   "/pages/stations.js",
   "/pages/platforms.js",
